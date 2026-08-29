@@ -1,0 +1,12 @@
+# System & temp files
+.DS_Store
+*.log
+node_modules/
+sisyphus-app/
+
+# Exclude Screenshot PNGs
+screen.png
+Screenshot*.png
+Screenshot 1 .png
+Screenshot 2.png
+Screenshot 3.png

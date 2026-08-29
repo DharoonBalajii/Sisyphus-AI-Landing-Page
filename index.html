@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Sisyphus — The HR department for your AI coding agents.</title>
+<meta name="description" content="Sisyphus monitors, scores, and revokes access from underperforming AI coding skills. Cut wasted tokens and enforce discipline on autonomous systems.">
+<link rel="icon" type="image/png" href="Logo 3.png">
+<link rel="apple-touch-icon" href="Logo 3.png">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "tertiary-fixed": "#ffdbc9",
+          "status-warning": "#E2B203",
+          "surface-container": "#eceeee",
+          "secondary-fixed": "#e5e2e1",
+          "on-primary-container": "#8cd2d7",
+          "secondary": "#5f5e5e",
+          "inverse-on-surface": "#eff1f1",
+          "on-primary": "#ffffff",
+          "on-tertiary-fixed": "#321200",
+          "surface-variant": "#e0e3e3",
+          "primary-fixed": "#a8eff4",
+          "background-subtle": "#FAFAFA",
+          "surface-container-highest": "#e0e3e3",
+          "status-critical": "#D32F2F",
+          "tertiary": "#5e2f0e",
+          "on-error": "#ffffff",
+          "outline-variant": "#bec8c9",
+          "inverse-primary": "#8cd2d7",
+          "background": "#f7faf9",
+          "error-container": "#ffdad6",
+          "on-error-container": "#93000a",
+          "on-secondary-fixed-variant": "#474746",
+          "status-active": "#00875A",
+          "surface-container-high": "#e6e9e8",
+          "surface-container-low": "#f2f4f4",
+          "surface": "#f7faf9",
+          "inverse-surface": "#2d3131",
+          "surface-container-lowest": "#ffffff",
+          "border-subtle": "#E5E7EB",
+          "on-secondary-fixed": "#1c1b1b",
+          "border-medium": "#D1D5DB",
+          "surface-dim": "#d8dada",
+          "on-surface-variant": "#3f4849",
+          "tertiary-fixed-dim": "#ffb68c",
+          "error": "#ba1a1a",
+          "on-primary-fixed": "#002022",
+          "on-secondary": "#ffffff",
+          "primary-container": "#005c61",
+          "tertiary-container": "#7a4523",
+          "on-surface": "#191c1c",
+          "on-secondary-container": "#636262",
+          "on-tertiary": "#ffffff",
+          "primary": "#004347",
+          "on-tertiary-container": "#ffb68b",
+          "surface-white": "#FFFFFF",
+          "primary-fixed-dim": "#8cd2d7",
+          "outline": "#6f797a",
+          "surface-bright": "#f7faf9",
+          "technical-mono": "#4B5563",
+          "on-primary-fixed-variant": "#004f53",
+          "secondary-fixed-dim": "#c8c6c5",
+          "on-tertiary-fixed-variant": "#6c3a19",
+          "secondary-container": "#e2dfde",
+          "on-background": "#191c1c",
+          "surface-tint": "#19686d"
+        },
+        "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" },
+        "spacing": { "gutter": "24px", "margin-mobile": "16px", "unit": "4px", "component-gap": "12px", "margin-desktop": "40px", "container-max": "1440px" },
+        "fontFamily": {
+          "body-lg": ["Inter"], "body-md": ["Inter"],
+          "headline-sm": ["Geist"], "label-mono": ["JetBrains Mono"],
+          "headline-lg": ["Geist"], "headline-lg-mobile": ["Geist"], "headline-md": ["Geist"], "status-pill": ["JetBrains Mono"]
+        },
+        "fontSize": {
+          "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+          "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+          "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+          "label-mono": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+          "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+          "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+          "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+          "status-pill": ["11px", { "lineHeight": "12px", "letterSpacing": "0.04em", "fontWeight": "700" }]
+        }
+      }
+    }
+  }
+</script>
+<style>
+  body { background-color: #FAFAFA; color: #191c1c; }
+  .grid-bg { background-size: 40px 40px; background-image: linear-gradient(to right, rgba(0, 92, 97, 0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(0, 92, 97, 0.05) 1px, transparent 1px); }
+  .grid-bg-fine { background-size: 24px 24px; background-image: linear-gradient(to right, rgba(0, 92, 97, 0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(0, 92, 97, 0.04) 1px, transparent 1px); }
+  .hairline { height: 1px; background: rgba(0, 92, 97, 0.2); }
+  .hairline-v { width: 1px; background: rgba(0, 92, 97, 0.2); }
+  .card-border { border: 1px solid #E5E7EB; background-color: #FFFFFF; }
+  .text-mint { color: #005c61; }
+  .bg-mint { background-color: #00875A; }
+  .bg-mint-dim { background-color: rgba(0, 135, 90, 0.12); }
+  .bg-error-dim { background-color: rgba(211, 47, 47, 0.10); }
+  .bg-warn-dim { background-color: rgba(226, 178, 3, 0.12); }
+  .text-technical { color: #4B5563; }
+  .scroll-fade-bottom { mask-image: linear-gradient(to bottom, black 80%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, black 80%, transparent 100%); }
+
+  /* Reveal on scroll */
+  .reveal { opacity: 1; transform: translateY(0); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+
+  /* Typing caret — thin bar, not a block */
+  .cursor::after { content: ""; display: inline-block; width: 3px; height: 0.85em; background: #005c61; margin-left: 6px; vertical-align: text-bottom; border-radius: 1px; animation: blink 1.1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .cursor::after { animation: none; } }
+
+  /* Intro typing glow + reveal */
+  .typed-char { display: inline-block; animation: char-in .4s ease-out both; }
+  @keyframes char-in { from { opacity: 0; filter: blur(6px); transform: translateY(6px); } to { opacity: 1; filter: blur(0); transform: translateY(0); } }
+  .glow-mint { text-shadow: 0 0 40px rgba(0,135,90,0.25), 0 0 80px rgba(0,135,90,0.12); }
+  .glow-soft { text-shadow: 0 0 50px rgba(0,92,97,0.18); }
+  @media (prefers-reduced-motion: reduce) { .typed-char { animation: none; } }
+
+  /* Pulse dot */
+  .pulse-dot { position: relative; }
+  .pulse-dot::before { content: ""; position: absolute; inset: -4px; border-radius: 9999px; background: #00875A; opacity: .35; animation: pulse 2s ease-out infinite; }
+  @keyframes pulse { 0% { transform: scale(.6); opacity: .5; } 100% { transform: scale(1.6); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .pulse-dot::before { animation: none; } }
+
+  /* Marquee */
+  .marquee { display: flex; gap: 48px; animation: marquee 28s linear infinite; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .marquee { animation: none; } }
+
+  /* Terminal log */
+  .log-stream { font-feature-settings: "tnum"; }
+  .log-line { animation: log-in .5s ease-out both; }
+  @keyframes log-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Intro Animation */
+  .intro-anim { opacity: 0; animation: fade-in-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+  @keyframes fade-in-up { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.3s; }
+  .delay-3 { animation-delay: 0.5s; }
+  .delay-4 { animation-delay: 0.7s; }
+
+  ::selection { background: rgba(0, 92, 97, 0.16); }
+</style>
+</head>
+<body class="antialiased min-h-screen flex flex-col font-body-md text-body-md overflow-x-hidden">
+
+<!-- Intro Splash Sequence ("Stop prompting. Start shipping.") -->
+<div id="intro-splash" onclick="dismissSplash()" class="fixed inset-0 z-[100] bg-surface-bright flex flex-col items-center justify-center px-6 md:px-margin-desktop transition-opacity duration-700 ease-in-out cursor-pointer select-none">
+  <div class="text-center relative flex flex-col items-center w-full max-w-5xl mx-auto pointer-events-none">
+    <!-- Ambient glow -->
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-mint/20 via-transparent to-transparent blur-[140px] pointer-events-none w-[900px] h-[900px] left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"></div>
+
+    <!-- Logo -->
+    <img src="Logo 3.png" alt="Sisyphus" class="relative w-20 h-20 md:w-28 md:h-28 object-contain mb-8 opacity-0" id="splash-logo" style="animation: fade-in-up .6s cubic-bezier(0.16,1,0.3,1) .1s forwards; filter: drop-shadow(0 8px 24px rgba(0,92,97,0.2));">
+
+    <!-- Typed headline: "Stop prompting. Start shipping." -->
+    <h1 id="typewriter-text" class="relative font-headline-lg text-[42px] md:text-[76px] md:leading-[1.1] text-on-surface max-w-5xl mx-auto flex flex-col items-center justify-center gap-4 md:gap-6 tracking-tight glow-soft mb-8">
+      <!-- Injected via JS -->
+    </h1>
+
+    <!-- Subtitle (word-by-word reveal) -->
+    <p id="splash-sub" class="relative font-body-lg text-[16px] md:text-[20px] leading-relaxed text-on-surface-variant max-w-2xl mx-auto mb-6 flex flex-wrap justify-center gap-x-2 gap-y-1">
+      <span class="sub-word opacity-0">Sisyphus</span>
+      <span class="sub-word opacity-0">monitors,</span>
+      <span class="sub-word opacity-0">scores,</span>
+      <span class="sub-word opacity-0">and</span>
+      <span class="sub-word opacity-0">revokes</span>
+      <span class="sub-word opacity-0">access</span>
+      <span class="sub-word opacity-0">from</span>
+      <span class="sub-word opacity-0">underperforming</span>
+      <span class="sub-word opacity-0">AI</span>
+      <span class="sub-word opacity-0">coding</span>
+      <span class="sub-word opacity-0">agents</span>
+      <span class="sub-word opacity-0 text-mint">—</span>
+      <span class="sub-word opacity-0">cutting</span>
+      <span class="sub-word opacity-0">wasted</span>
+      <span class="sub-word opacity-0">tokens.</span>
+    </p>
+
+    <!-- Status meta -->
+    <div id="splash-meta" class="relative opacity-0 flex items-center gap-3 font-label-mono text-[12px] text-technical uppercase tracking-widest">
+      <span class="w-1.5 h-1.5 rounded-full bg-mint pulse-dot"></span>
+      <span>System Operational · v1.4.2</span>
+    </div>
+  </div>
+
+  <!-- Click to Skip indicator -->
+  <div class="absolute bottom-8 font-label-mono text-[11px] text-technical uppercase tracking-widest opacity-60 flex items-center gap-1.5 hover:opacity-100 transition-opacity">
+    <span>Click anywhere to skip</span>
+    <span class="material-symbols-outlined text-[14px]">arrow_downward</span>
+  </div>
+</div>
+
+<script>
+  function dismissSplash() {
+    const splash = document.getElementById('intro-splash');
+    if (splash) {
+      splash.style.opacity = '0';
+      splash.style.pointerEvents = 'none';
+      setTimeout(() => splash.remove(), 700);
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const splash = document.getElementById('intro-splash');
+    const headline = document.getElementById('typewriter-text');
+    const subWords = document.querySelectorAll('.sub-word');
+    const meta = document.getElementById('splash-meta');
+
+    if (!splash || !headline) return;
+
+    const textPart1 = "Stop prompting.";
+    const textPart2 = "Start shipping.";
+
+    headline.innerHTML =
+      '<span class="flex flex-col items-center"><span id="p1" class="glow-soft"></span></span>' +
+      '<span class="flex flex-col items-center"><span id="p2" class="text-mint glow-mint"></span></span>';
+
+    const p1 = document.getElementById('p1');
+    const p2 = document.getElementById('p2');
+
+    function pushChar(target, ch) {
+      const span = document.createElement('span');
+      span.className = 'typed-char';
+      span.textContent = ch === ' ' ? '\u00A0' : ch;
+      target.appendChild(span);
+    }
+
+    let i = 0;
+    function typePart1() {
+      if (i < textPart1.length) {
+        pushChar(p1, textPart1.charAt(i));
+        i++;
+        setTimeout(typePart1, 50);
+      } else { i = 0; setTimeout(typePart2, 300); }
+    }
+    function typePart2() {
+      if (i < textPart2.length) {
+        pushChar(p2, textPart2.charAt(i));
+        i++;
+        setTimeout(typePart2, 55);
+      } else { finish(); }
+    }
+    function revealSubtitle() {
+      subWords.forEach((w, idx) => {
+        setTimeout(() => {
+          w.style.transition = 'opacity .4s ease, transform .4s ease';
+          w.style.transform = 'translateY(0)';
+          w.style.opacity = '1';
+        }, idx * 45);
+      });
+    }
+    function finish() {
+      const caret = document.createElement('span');
+      caret.className = 'cursor';
+      caret.id = 'end-caret';
+      p2.appendChild(caret);
+
+      setTimeout(revealSubtitle, 200);
+      setTimeout(() => { if (meta) meta.style.opacity = '1'; }, 200 + subWords.length * 45);
+      setTimeout(dismissSplash, 1400);
+    }
+
+    setTimeout(typePart1, 400);
+  });
+</script>
+
+<!-- Top Navigation -->
+<nav class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-desktop py-4 bg-surface/85 backdrop-blur-md border-b border-border-subtle transition-all duration-200 ease-in-out">
+  <div class="flex items-center gap-8">
+    <a href="#" class="flex items-center gap-2">
+      <img src="Logo 3.png" alt="Sisyphus" class="w-8 h-8 object-contain">
+      <span class="font-headline-md text-headline-md font-bold text-primary">Sisyphus</span>
+    </a>
+  </div>
+  <div class="flex items-center gap-6">
+    <button onclick="openLegalModal('privacy')" class="text-secondary font-body-md text-body-md hover:text-primary transition-colors duration-200 font-medium">Privacy Policy</button>
+    <button onclick="openLegalModal('terms')" class="text-secondary font-body-md text-body-md hover:text-primary transition-colors duration-200 font-medium">Terms & Conditions</button>
+  </div>
+</nav>
+
+<main class="flex-grow pt-[64px]">
+
+<!-- Hero Section -->
+<section class="relative min-h-[820px] flex items-center justify-center pt-24 pb-16 overflow-hidden bg-surface-bright">
+  <!-- Modern Glow Effects -->
+  <div class="absolute top-[-20%] left-[-10%] w-[600px] h-[600px] rounded-full bg-primary-fixed opacity-30 blur-[120px] mix-blend-multiply pointer-events-none"></div>
+  <div class="absolute bottom-[-20%] right-[-10%] w-[700px] h-[700px] rounded-full bg-mint opacity-20 blur-[150px] mix-blend-multiply pointer-events-none"></div>
+  <div class="absolute top-[30%] left-[50%] translate-x-[-50%] w-[800px] h-[400px] rounded-full bg-primary-container opacity-10 blur-[100px] pointer-events-none"></div>
+
+  <div class="max-w-container-max mx-auto px-margin-desktop relative z-10 text-center flex flex-col items-center">
+    <div class="inline-flex items-center gap-2 mb-6 px-3 py-1 rounded-full border border-border-subtle bg-surface-container-lowest shadow-sm">
+      <span class="w-2 h-2 rounded-full bg-mint pulse-dot"></span>
+      <span class="font-label-mono text-label-mono text-on-surface-variant uppercase tracking-widest">System Operational · v1.4.2</span>
+    </div>
+
+    <h1 class="font-headline-lg text-headline-lg md:text-[68px] md:leading-[1.08] mb-6 text-on-surface max-w-4xl">
+      The HR department for your <br><span class="text-mint">AI coding agents.</span>
+    </h1>
+    <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto mb-10">
+      Sisyphus monitors, scores, and revokes access from underperforming skills — cutting wasted tokens and enforcing strict discipline on autonomous systems.
+    </p>
+
+    <div class="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+      <button class="bg-primary text-on-primary px-6 py-3 rounded font-label-mono text-label-mono font-bold hover:opacity-90 transition-all flex items-center gap-2 justify-center shadow-lg hover:shadow-primary/25">
+        <span class="material-symbols-outlined" style="font-size: 18px;">download</span>Download Sisyphus
+      </button>
+      <button onclick="openLegalModal('privacy')" class="card-border px-6 py-3 rounded font-label-mono text-label-mono font-bold text-on-surface hover:border-primary/50 transition-all flex items-center gap-2 justify-center bg-surface-white">
+        <span class="material-symbols-outlined text-mint" style="font-size: 18px;">shield</span>Explore Governance Policy
+      </button>
+    </div>
+
+    <!-- Hero Interactive Dashboard Graphic (Fills Space with Rich UI & Live Telemetry) -->
+    <div class="w-full max-w-5xl rounded-xl border border-border-subtle bg-surface-white shadow-2xl overflow-hidden reveal transition-all hover:border-primary/40">
+      <!-- Window Title Bar -->
+      <div class="flex items-center justify-between px-4 py-3 bg-surface-container-low border-b border-border-subtle">
+        <div class="flex items-center gap-2">
+          <span class="w-3 h-3 rounded-full bg-red-400"></span>
+          <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+          <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+          <span class="ml-2 font-label-mono text-[11px] text-technical font-medium">Sisyphus OS Governance Control · v1.4.2</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="font-label-mono text-[11px] text-mint uppercase tracking-wider flex items-center gap-1.5 bg-mint-dim px-2.5 py-0.5 rounded-full font-bold">
+            <span class="w-1.5 h-1.5 rounded-full bg-mint pulse-dot"></span> 12 Skills Enforced
+          </span>
+        </div>
+      </div>
+
+      <!-- Dashboard Body Grid -->
+      <div class="p-6 grid grid-cols-1 md:grid-cols-3 gap-6 text-left bg-surface-container-lowest">
+        <!-- Card 1: Live Skill Matrix -->
+        <div class="card-border rounded-lg p-4 bg-surface-white hover:shadow-sm transition-all">
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-label-mono text-[11px] text-technical uppercase tracking-widest font-semibold">Active Agent Skills</span>
+            <span class="material-symbols-outlined text-mint text-sm">precision_manufacturing</span>
+          </div>
+          <div class="space-y-2.5 font-label-mono text-[12px]">
+            <div class="flex items-center justify-between p-2 rounded bg-surface-container-low border border-border-subtle">
+              <span class="text-on-surface font-medium flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-mint"></span> skill_write_test</span>
+              <span class="text-mint font-bold">96/100</span>
+            </div>
+            <div class="flex items-center justify-between p-2 rounded bg-surface-container-low border border-border-subtle">
+              <span class="text-on-surface font-medium flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-mint"></span> skill_lint_fix</span>
+              <span class="text-mint font-bold">92/100</span>
+            </div>
+            <div class="flex items-center justify-between p-2 rounded bg-error-dim/40 border border-error/20">
+              <span class="text-error font-medium flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-error"></span> skill_untrusted_eval</span>
+              <span class="text-error font-bold bg-error text-on-error px-1.5 py-0.2 rounded text-[10px]">REVOKED</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Token Burn Gauge -->
+        <div class="card-border rounded-lg p-4 bg-surface-white hover:shadow-sm transition-all">
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-label-mono text-[11px] text-technical uppercase tracking-widest font-semibold">Token Optimization</span>
+            <span class="material-symbols-outlined text-mint text-sm">savings</span>
+          </div>
+          <div class="flex flex-col items-center justify-center py-2">
+            <div class="text-3xl font-bold font-headline-lg text-mint tracking-tight mb-1">-87% Tokens Wasted</div>
+            <p class="font-body-md text-[12px] text-on-surface-variant text-center">Loop interceptor blocked 144,200 redundant retry calls today.</p>
+          </div>
+          <div class="w-full bg-surface-container rounded-full h-2 mt-2 overflow-hidden">
+            <div class="bg-mint h-full rounded-full transition-all duration-1000" style="width: 87%;"></div>
+          </div>
+        </div>
+
+        <!-- Card 3: Real-Time Event Audit Stream -->
+        <div class="card-border rounded-lg p-4 bg-surface-white hover:shadow-sm transition-all flex flex-col justify-between">
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-label-mono text-[11px] text-technical uppercase tracking-widest font-semibold">HR Enforcement Audit</span>
+            <span class="material-symbols-outlined text-mint text-sm">gpp_maybe</span>
+          </div>
+          <div class="space-y-2 font-label-mono text-[11px] text-technical leading-tight">
+            <div class="flex items-start gap-1.5"><span class="text-mint font-bold">[11:54:02]</span> <span>Sandbox verified test outputs</span></div>
+            <div class="flex items-start gap-1.5"><span class="text-status-warning font-bold">[11:53:48]</span> <span>Retry count capped at 3</span></div>
+            <div class="flex items-start gap-1.5"><span class="text-error font-bold">[11:52:19]</span> <span>Revoked skill_legacy_auth</span></div>
+          </div>
+          <div class="mt-3 pt-2 border-t border-border-subtle flex justify-between items-center text-[10px] font-label-mono text-mint">
+            <span>Policy: Strict Enforcement</span>
+            <span class="font-bold">VERIFIED</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Stats Bar -->
+<section class="border-y border-border-subtle bg-surface-white">
+  <div class="max-w-container-max mx-auto px-margin-desktop grid grid-cols-2 md:grid-cols-4">
+    <div class="py-10 px-4 text-center border-r border-border-subtle last:border-r-0 md:[&:nth-child(4)]:border-r-0 [&:nth-child(2)]:border-r-0 md:[&:nth-child(2)]:border-r">
+      <div class="font-headline-md text-headline-lg text-mint font-semibold">87%</div>
+      <div class="font-label-mono text-label-mono text-technical uppercase tracking-widest mt-1">Fewer wasted tokens</div>
+    </div>
+    <div class="py-10 px-4 text-center border-r border-border-subtle [&:nth-child(2)]:border-r-0 md:[&:nth-child(2)]:border-r">
+      <div class="font-headline-md text-headline-lg text-on-surface font-semibold">4.2×</div>
+      <div class="font-label-mono text-label-mono text-technical uppercase tracking-widest mt-1">Higher merge rate</div>
+    </div>
+    <div class="py-10 px-4 text-center border-r border-border-subtle [&:nth-child(2)]:border-r-0 md:[&:nth-child(3)]:border-r">
+      <div class="font-headline-md text-headline-lg text-on-surface font-semibold">1,284</div>
+      <div class="font-label-mono text-label-mono text-technical uppercase tracking-widest mt-1">Skills revoked</div>
+    </div>
+    <div class="py-10 px-4 text-center">
+      <div class="font-headline-md text-headline-lg text-on-surface font-semibold">&lt; 200ms</div>
+      <div class="font-label-mono text-label-mono text-technical uppercase tracking-widest mt-1">Decision latency</div>
+    </div>
+  </div>
+</section>
+
+<!-- Problem & Solution Split -->
+<section id="product" class="py-24 border-b border-border-subtle relative bg-surface-container-low">
+  <div class="max-w-container-max mx-auto px-margin-desktop grid md:grid-cols-2 gap-16">
+    <!-- Problem -->
+    <div class="flex flex-col gap-6 reveal">
+      <div class="font-label-mono text-label-mono text-error uppercase tracking-widest mb-2 flex items-center gap-2">
+        <span class="material-symbols-outlined" style="font-size: 16px;">warning</span> The Problem
+      </div>
+      <h2 class="font-headline-md text-headline-lg text-on-surface">Unaccountable AI.</h2>
+      <p class="font-body-lg text-body-lg text-on-surface-variant">
+        Modern agents waste tokens on bad skills and redundant loops. Without oversight, they hallucinate solutions, repeat failed strategies, and burn through API budgets while delivering subpar code.
+      </p>
+      <div class="card-border rounded mt-4 p-6 relative overflow-hidden">
+        <div class="grid-bg-fine absolute inset-0 opacity-50"></div>
+        <div class="relative z-10 flex flex-col gap-3 font-label-mono text-[11px] text-on-surface-variant log-stream">
+          <div class="flex items-center gap-2"><span class="text-error font-bold">[WARN]</span> Loop detected: skill_write_test (Retry 14)</div>
+          <div class="flex items-center gap-2"><span class="text-error font-bold">[WARN]</span> Token limit approaching (92%)</div>
+          <div class="flex items-center gap-2 opacity-50">...executing unverified patch...</div>
+          <div class="flex items-center gap-2"><span class="text-error font-bold">[ERR]</span> Build failed. Reverting to base state.</div>
+          <div class="flex items-center gap-2 opacity-40">...spawning recovery agent...</div>
+        </div>
+      </div>
+    </div>
+    <!-- Solution -->
+    <div class="flex flex-col gap-6 reveal">
+      <div class="font-label-mono text-label-mono text-mint uppercase tracking-widest mb-2 flex items-center gap-2">
+        <span class="material-symbols-outlined" style="font-size: 16px;">verified_user</span> The Solution
+      </div>
+      <h2 class="font-headline-md text-headline-lg text-on-surface">The discipline layer.</h2>
+      <p class="font-body-lg text-body-lg text-on-surface-variant">
+        Sisyphus monitors, scores, and revokes access from underperforming skills. It acts as a strict supervisor, ensuring agents learn from failures and are prevented from executing unreliable logic.
+      </p>
+      <div class="card-border rounded mt-4 p-6 relative overflow-hidden h-full">
+        <div class="grid-bg-fine absolute inset-0 opacity-40"></div>
+        <div class="relative z-10 flex flex-col gap-3 font-label-mono text-[11px] text-on-surface-variant">
+          <div class="flex items-center justify-between">
+            <span class="flex items-center gap-2 text-mint"><span class="material-symbols-outlined text-[14px]">check_circle</span> skill_write_test</span>
+            <span class="bg-surface-container px-2 py-0.5 rounded border border-border-subtle">Score: 94/100</span>
+          </div>
+          <div class="hairline w-full my-1"></div>
+          <div class="flex items-center justify-between">
+            <span class="flex items-center gap-2 text-on-surface-variant"><span class="material-symbols-outlined text-[14px]">block</span> skill_legacy_auth</span>
+            <span class="bg-error-dim px-2 py-0.5 rounded border border-border-subtle text-error font-bold">Revoked</span>
+          </div>
+          <div class="hairline w-full my-1"></div>
+          <div class="flex items-center gap-2 mt-2 text-mint"><span class="text-mint">&gt;_</span> System stable. Token usage optimized.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- The Discipline Pipeline (Signature) -->
+<section id="pipeline" class="py-24 relative overflow-hidden">
+  <div class="max-w-container-max mx-auto px-margin-desktop">
+    <div class="flex flex-col items-center text-center mb-14 reveal">
+      <div class="font-label-mono text-label-mono text-mint uppercase tracking-widest mb-3 flex items-center gap-2">
+        <span class="material-symbols-outlined" style="font-size: 16px;">conveyor_belt</span> The Discipline Pipeline
+      </div>
+      <h2 class="font-headline-md text-headline-lg text-on-surface max-w-2xl">From observation to enforcement, in real time.</h2>
+      <p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl mt-4">Every skill your agents touch passes through three stages. Most pass. The rest never run again.</p>
+    </div>
+
+    <!-- Three-stage diagram -->
+    <div class="grid md:grid-cols-3 gap-4 mb-10">
+      <!-- Stage 01 -->
+      <div class="card-border rounded p-6 relative reveal">
+        <div class="flex items-center justify-between mb-4">
+          <span class="font-label-mono text-[11px] text-technical tracking-widest">STAGE 01</span>
+          <span class="material-symbols-outlined text-mint" style="font-size:20px;">sensors</span>
+        </div>
+        <h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Observe</h3>
+        <p class="font-body-md text-body-md text-on-surface-variant">Stream every action, token, and tool call your agents make. Zero instrumentation required.</p>
+        <div class="hairline my-4"></div>
+        <div class="font-label-mono text-[11px] text-technical flex justify-between"><span>Events/sec</span><span class="text-mint">12,480</span></div>
+      </div>
+      <!-- Stage 02 -->
+      <div class="card-border rounded p-6 relative reveal" style="transition-delay:.08s">
+        <div class="flex items-center justify-between mb-4">
+          <span class="font-label-mono text-[11px] text-technical tracking-widest">STAGE 02</span>
+          <span class="material-symbols-outlined text-mint" style="font-size:20px;">analytics</span>
+        </div>
+        <h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Score</h3>
+        <p class="font-body-md text-body-md text-on-surface-variant">Each skill earns a reliability score from build outcomes, retry counts, and token efficiency.</p>
+        <div class="hairline my-4"></div>
+        <div class="flex items-center gap-2">
+          <div class="h-1.5 flex-1 rounded-full bg-surface-container overflow-hidden"><div class="h-full bg-mint rounded-full" style="width:78%"></div></div>
+          <span class="font-label-mono text-[11px] text-mint">78</span>
+        </div>
+      </div>
+      <!-- Stage 03 -->
+      <div class="card-border rounded p-6 relative reveal" style="transition-delay:.16s">
+        <div class="flex items-center justify-between mb-4">
+          <span class="font-label-mono text-[11px] text-technical tracking-widest">STAGE 03</span>
+          <span class="material-symbols-outlined text-error" style="font-size:20px;">gpp_bad</span>
+        </div>
+        <h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Revoke</h3>
+        <p class="font-body-md text-body-md text-on-surface-variant">Skills below threshold are revoked automatically — blocked from running until they earn their way back.</p>
+        <div class="hairline my-4"></div>
+        <div class="flex items-center gap-2 font-label-mono text-[11px]">
+          <span class="bg-error-dim text-error px-2 py-0.5 rounded font-bold">REVOKED</span>
+          <span class="text-technical">skill_legacy_auth · UUID-8842</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live monitoring console mock -->
+    <div class="card-border rounded overflow-hidden reveal">
+      <!-- Console header -->
+      <div class="flex items-center justify-between px-5 py-3 bg-surface-container-low border-b border-border-subtle">
+        <div class="flex items-center gap-3">
+          <div class="flex gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-border-medium"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-border-medium"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-mint"></span>
+          </div>
+          <span class="font-label-mono text-label-mono text-technical">sisyphus — live monitor</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-mint pulse-dot"></span>
+          <span class="font-label-mono text-[11px] text-mint uppercase tracking-widest">Streaming</span>
+        </div>
+      </div>
+      <!-- Console body -->
+      <div class="grid md:grid-cols-12">
+        <!-- Left: agent table -->
+        <div class="md:col-span-7 border-b md:border-b-0 md:border-r border-border-subtle">
+          <div class="px-5 py-3 border-b border-border-subtle flex items-center justify-between">
+            <span class="font-label-mono text-[11px] text-technical uppercase tracking-widest">Active Agents · 6</span>
+            <span class="font-label-mono text-[11px] text-technical">sort: score ↓</span>
+          </div>
+          <table class="w-full text-left">
+            <thead>
+              <tr class="font-label-mono text-[10px] text-technical uppercase tracking-widest">
+                <th class="px-5 py-2 font-semibold">Agent</th>
+                <th class="px-2 py-2 font-semibold">Skill</th>
+                <th class="px-2 py-2 font-semibold">Status</th>
+                <th class="px-5 py-2 font-semibold text-right">Score</th>
+              </tr>
+            </thead>
+            <tbody class="font-label-mono text-[11px] text-on-surface-variant">
+              <tr class="border-t border-border-subtle hover:bg-surface-container-low transition-colors">
+                <td class="px-5 py-2.5">agent-04</td>
+                <td class="px-2 py-2.5 text-mint">skill_write_test</td>
+                <td class="px-2 py-2.5"><span class="bg-mint-dim text-status-active px-1.5 py-0.5 rounded font-bold">ACTIVE</span></td>
+                <td class="px-5 py-2.5 text-right text-on-surface font-semibold">94</td>
+              </tr>
+              <tr class="border-t border-border-subtle hover:bg-surface-container-low transition-colors">
+                <td class="px-5 py-2.5">agent-07</td>
+                <td class="px-2 py-2.5">skill_refactor</td>
+                <td class="px-2 py-2.5"><span class="bg-mint-dim text-status-active px-1.5 py-0.5 rounded font-bold">ACTIVE</span></td>
+                <td class="px-5 py-2.5 text-right text-on-surface font-semibold">88</td>
+              </tr>
+              <tr class="border-t border-border-subtle hover:bg-surface-container-low transition-colors">
+                <td class="px-5 py-2.5">agent-02</td>
+                <td class="px-2 py-2.5">skill_deploy</td>
+                <td class="px-2 py-2.5"><span class="bg-warn-dim text-status-warning px-1.5 py-0.5 rounded font-bold">WARN</span></td>
+                <td class="px-5 py-2.5 text-right text-status-warning font-semibold">61</td>
+              </tr>
+              <tr class="border-t border-border-subtle hover:bg-surface-container-low transition-colors">
+                <td class="px-5 py-2.5">agent-09</td>
+                <td class="px-2 py-2.5">skill_legacy_auth</td>
+                <td class="px-2 py-2.5"><span class="bg-error-dim text-error px-1.5 py-0.5 rounded font-bold">REVOKED</span></td>
+                <td class="px-5 py-2.5 text-right text-error font-semibold">22</td>
+              </tr>
+              <tr class="border-t border-border-subtle hover:bg-surface-container-low transition-colors">
+                <td class="px-5 py-2.5">agent-11</td>
+                <td class="px-2 py-2.5">skill_lint_fix</td>
+                <td class="px-2 py-2.5"><span class="bg-mint-dim text-status-active px-1.5 py-0.5 rounded font-bold">ACTIVE</span></td>
+                <td class="px-5 py-2.5 text-right text-on-surface font-semibold">91</td>
+              </tr>
+              <tr class="border-t border-border-subtle hover:bg-surface-container-low transition-colors">
+                <td class="px-5 py-2.5">agent-13</td>
+                <td class="px-2 py-2.5">skill_db_migration</td>
+                <td class="px-2 py-2.5"><span class="bg-warn-dim text-status-warning px-1.5 py-0.5 rounded font-bold">WARN</span></td>
+                <td class="px-5 py-2.5 text-right text-status-warning font-semibold">58</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <!-- Right: live log stream -->
+        <div class="md:col-span-5 bg-surface-container-lowest">
+          <div class="px-5 py-3 border-b border-border-subtle flex items-center justify-between">
+            <span class="font-label-mono text-[11px] text-technical uppercase tracking-widest">Event Stream</span>
+            <span class="font-label-mono text-[11px] text-technical">tail -f</span>
+          </div>
+          <div id="logStream" class="px-5 py-4 font-label-mono text-[11px] text-on-surface-variant log-stream space-y-2 h-[280px] overflow-hidden scroll-fade-bottom">
+            <div class="log-line"><span class="text-technical">14:02:11</span> <span class="text-mint">[OK]</span> skill_write_test passed build · +2 score</div>
+            <div class="log-line"><span class="text-technical">14:02:09</span> <span class="text-error">[REVOKE]</span> skill_legacy_auth below threshold (22)</div>
+            <div class="log-line"><span class="text-technical">14:02:07</span> <span class="text-status-warning">[WARN]</span> skill_deploy retry count rising (7)</div>
+            <div class="log-line"><span class="text-technical">14:02:04</span> <span class="text-mint">[OK]</span> skill_lint_fix merged · 0 conflicts</div>
+            <div class="log-line"><span class="text-technical">14:02:01</span> <span class="text-technical">[OBS]</span> agent-04 spawned skill_write_test</div>
+            <div class="log-line"><span class="text-technical">14:01:58</span> <span class="text-mint">[OK]</span> token budget restored · 12% saved</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Interactive Live Skill Sandbox & Policy Simulator -->
+<section id="simulator" class="py-24 bg-surface border-b border-border-subtle relative overflow-hidden">
+  <div class="max-w-container-max mx-auto px-margin-desktop relative z-10">
+    <div class="flex flex-col items-center text-center mb-12 reveal">
+      <div class="inline-flex items-center gap-2 mb-3 px-3 py-1 rounded-full border border-border-subtle bg-surface-white shadow-sm">
+        <span class="w-2 h-2 rounded-full bg-mint pulse-dot"></span>
+        <span class="font-label-mono text-label-mono text-mint uppercase tracking-widest">Interactive Governance Simulator</span>
+      </div>
+      <h2 class="font-headline-md text-headline-lg text-on-surface max-w-3xl">Test Sisyphus HR Enforcement in Real Time</h2>
+      <p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl mt-3">Select a candidate skill, tweak policy thresholds, and run an instant evaluation simulation.</p>
+    </div>
+
+    <!-- Simulator Layout Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start reveal">
+      <!-- Left: Interactive Controls -->
+      <div class="lg:col-span-5 card-border rounded-xl p-6 bg-surface-white shadow-md space-y-6">
+        <div>
+          <label class="block font-label-mono text-[11px] text-technical uppercase tracking-widest mb-2 font-semibold">1. Select Candidate Skill</label>
+          <select id="simSkillSelect" class="w-full p-2.5 bg-surface-container-low border border-border-subtle rounded-lg font-label-mono text-[13px] text-on-surface focus:border-primary focus:outline-none">
+            <option value="test">🤖 skill_write_test (Reliable · Pass Rate 94%)</option>
+            <option value="refactor">🧠 skill_code_refactor (Moderate · Pass Rate 78%)</option>
+            <option value="untrusted">🛑 skill_untrusted_loop (Degraded · High Token Burn)</option>
+          </select>
+        </div>
+
+        <div>
+          <div class="flex justify-between items-center mb-2">
+            <label class="font-label-mono text-[11px] text-technical uppercase tracking-widest font-semibold">2. Revocation Score Threshold</label>
+            <span id="simThresholdVal" class="font-label-mono text-[13px] text-primary font-bold">Score: 65</span>
+          </div>
+          <input type="range" id="simThresholdRange" min="30" max="95" value="65" oninput="document.getElementById('simThresholdVal').textContent = 'Score: ' + this.value" class="w-full accent-primary cursor-pointer">
+          <div class="flex justify-between text-[10px] font-label-mono text-technical mt-1">
+            <span>30 (Permissive)</span>
+            <span>65 (Recommended)</span>
+            <span>95 (Strict)</span>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between p-3 rounded-lg bg-surface-container-low border border-border-subtle">
+          <div>
+            <div class="font-label-mono text-[12px] font-semibold text-on-surface">Isolated Sandbox Execution</div>
+            <div class="font-body-md text-[11px] text-on-surface-variant">Run automated linting & test suite check</div>
+          </div>
+          <input type="checkbox" id="simSandboxToggle" checked class="w-4 h-4 accent-primary cursor-pointer">
+        </div>
+
+        <button onclick="runSimulation()" class="w-full bg-primary text-on-primary py-3 rounded-lg font-label-mono text-label-mono font-bold hover:opacity-90 transition-all flex items-center justify-center gap-2 shadow-md">
+          <span class="material-symbols-outlined text-[18px]">play_arrow</span> Run Governance Simulation
+        </button>
+      </div>
+
+      <!-- Right: Live Simulation Result Terminal -->
+      <div class="lg:col-span-7 card-border rounded-xl bg-surface-white overflow-hidden shadow-md">
+        <div class="flex items-center justify-between px-5 py-3 bg-surface-container-low border-b border-border-subtle">
+          <div class="flex items-center gap-2 font-label-mono text-[12px] text-technical">
+            <span class="w-2.5 h-2.5 rounded-full bg-mint"></span>
+            <span>Simulation Output Console</span>
+          </div>
+          <span id="simStatusBadge" class="font-label-mono text-[11px] text-mint font-bold uppercase tracking-widest">Ready</span>
+        </div>
+        <div class="p-6 font-label-mono text-[12px] text-on-surface-variant space-y-3 min-h-[260px] bg-surface-container-lowest" id="simOutputLog">
+          <div class="text-technical">[SYS] Sisyphus Policy Engine initialized. Waiting for simulation trigger...</div>
+          <div class="text-technical">[SYS] Select options on left and click "Run Governance Simulation".</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- How it works — integration steps -->
+<section id="docs" class="py-24 relative overflow-hidden">
+  <div class="max-w-container-max mx-auto px-margin-desktop grid md:grid-cols-2 gap-16 items-center">
+    <div class="reveal">
+      <div class="font-label-mono text-label-mono text-mint uppercase tracking-widest mb-3">Integration</div>
+      <h2 class="font-headline-md text-headline-lg text-on-surface mb-4">Three lines to install discipline.</h2>
+      <p class="font-body-lg text-body-lg text-on-surface-variant mb-8">Sisyphus ships as a single binary that sits between your agents and their tools. No agents to rewrite, no SDK to vendor.</p>
+      <ul class="flex flex-col gap-4">
+        <li class="flex gap-3">
+          <span class="font-label-mono text-[11px] text-mint mt-1 tracking-widest">01</span>
+          <div>
+            <div class="font-headline-sm text-headline-sm text-on-surface">Install the supervisor</div>
+            <div class="font-body-md text-body-md text-on-surface-variant">One binary, anywhere your agents run.</div>
+          </div>
+        </li>
+        <li class="flex gap-3">
+          <span class="font-label-mono text-[11px] text-mint mt-1 tracking-widest">02</span>
+          <div>
+            <div class="font-headline-sm text-headline-sm text-on-surface">Point agents at the proxy</div>
+            <div class="font-body-md text-body-md text-on-surface-variant">Swap your tool endpoint for Sisyphus. Zero code changes.</div>
+          </div>
+        </li>
+        <li class="flex gap-3">
+          <span class="font-label-mono text-[11px] text-mint mt-1 tracking-widest">03</span>
+          <div>
+            <div class="font-headline-sm text-headline-sm text-on-surface">Commit your policy file</div>
+            <div class="font-body-md text-body-md text-on-surface-variant">Versioned thresholds, reviewed like any other code.</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+    <div class="card-border rounded overflow-hidden reveal" style="transition-delay:.1s">
+      <div class="px-5 py-3 border-b border-border-subtle bg-surface-container-low flex items-center justify-between">
+        <span class="font-label-mono text-label-mono text-technical">install.sh</span>
+        <button class="font-label-mono text-[11px] text-mint hover:text-primary transition-colors">COPY</button>
+      </div>
+      <pre class="px-5 py-5 font-label-mono text-[12px] leading-relaxed text-on-surface-variant overflow-x-auto"><span class="text-technical"># 1. install</span>
+curl -fsSL https://sisyphus.dev/install.sh | sh
+
+<span class="text-technical"># 2. point your agents at the proxy</span>
+export AGENT_TOOL_ENDPOINT=http://localhost:7421
+
+<span class="text-technical"># 3. commit a policy</span>
+cat <span class="text-mint">&gt;</span> sisyphus.policy.yml <span class="text-mint">&lt;&lt;EOF</span>
+<span class="text-mint">version: 1</span>
+<span class="text-mint">thresholds:</span>
+  <span class="text-mint">revoke_below: 40</span>
+  <span class="text-mint">warn_below: 65</span>
+<span class="text-mint">budget:</span>
+  <span class="text-mint">max_tokens_per_skill: 50000</span>
+<span class="text-mint">EOF</span>
+
+sisyphus up <span class="cursor"></span></pre>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonial -->
+<section class="py-24 bg-surface-container-low border-y border-border-subtle">
+  <div class="max-w-3xl mx-auto px-margin-desktop text-center reveal">
+    <div class="font-label-mono text-label-mono text-mint uppercase tracking-widest mb-6 flex items-center justify-center gap-2">
+      <span class="material-symbols-outlined" style="font-size:16px;">format_quote</span> From the field
+    </div>
+    <blockquote class="font-headline-md text-headline-lg text-on-surface leading-tight">
+      “We were burning six figures a quarter on agents stuck in retry loops. Sisyphus revoked the worst offenders on day one. Our merge rate hasn't looked back.”
+    </blockquote>
+    <div class="mt-8 flex items-center justify-center gap-3">
+      <div class="w-10 h-10 rounded-full bg-surface-container border border-border-subtle flex items-center justify-center font-headline-sm text-mint">DR</div>
+      <div class="text-left">
+        <div class="font-body-md text-body-md text-on-surface font-semibold">Dana Reyes</div>
+        <div class="font-label-mono text-[11px] text-technical uppercase tracking-widest">Staff Engineer · Northwind</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- CTA -->
+<section class="py-24 bg-primary relative overflow-hidden">
+  <div class="absolute inset-0 grid-bg opacity-20" style="background-image: linear-gradient(to right, rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.08) 1px, transparent 1px);"></div>
+  <div class="max-w-container-max mx-auto px-margin-desktop relative z-10 text-center reveal">
+    <h2 class="font-headline-lg text-headline-lg md:text-[44px] md:leading-[1.1] text-on-primary mb-4">Put your agents on notice.</h2>
+    <p class="font-body-lg text-body-lg text-on-primary/80 max-w-xl mx-auto mb-8">Install Sisyphus in minutes. The first skill it revokes pays for itself.</p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <button class="bg-surface-white text-primary px-6 py-3 rounded font-label-mono text-label-mono font-bold hover:opacity-90 transition-opacity flex items-center gap-2 justify-center">
+        <span class="material-symbols-outlined" style="font-size:18px;">download</span>Download Sisyphus
+      </button>
+      <button class="border border-on-primary/40 text-on-primary px-6 py-3 rounded font-label-mono text-label-mono font-bold hover:bg-on-primary/10 transition-colors">Read the docs</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- Footer -->
+<footer class="w-full bg-surface-container-low border-t border-border-subtle">
+  <div class="max-w-container-max mx-auto px-margin-desktop py-12">
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-8">
+      <div>
+        <a href="#" class="flex items-center gap-2 mb-2">
+          <img src="Logo 3.png" alt="Sisyphus" class="w-8 h-8 object-contain">
+          <span class="font-headline-md text-headline-md font-bold text-primary">Sisyphus</span>
+        </a>
+        <p class="font-body-md text-body-md text-secondary max-w-sm">The HR department for your AI coding agents. Precision-engineered governance for autonomous systems.</p>
+      </div>
+      <div class="flex gap-6 items-center">
+        <button onclick="openLegalModal('privacy')" class="font-body-md text-body-md text-secondary hover:text-primary transition-colors font-medium">Privacy Policy</button>
+        <button onclick="openLegalModal('terms')" class="font-body-md text-body-md text-secondary hover:text-primary transition-colors font-medium">Terms & Conditions</button>
+      </div>
+    </div>
+    <div class="hairline mb-6"></div>
+    <div class="flex flex-col md:flex-row justify-between items-center gap-3">
+      <span class="font-body-md text-body-md text-secondary">© 2026 Sisyphus AI. All rights reserved.</span>
+      <div class="flex gap-6">
+        <button onclick="openLegalModal('privacy')" class="font-body-md text-body-md text-secondary hover:text-primary transition-colors">Privacy Policy</button>
+        <button onclick="openLegalModal('terms')" class="font-body-md text-body-md text-secondary hover:text-primary transition-colors">Terms & Conditions</button>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Legal Documents Modal (Privacy Policy & Terms and Conditions) -->
+<div id="legalModal" class="fixed inset-0 z-[120] hidden items-center justify-center p-4 md:p-8 bg-black/60 backdrop-blur-sm transition-opacity duration-300">
+  <div class="bg-surface-white w-full max-w-4xl max-h-[88vh] rounded-xl shadow-2xl border border-border-subtle flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+    <!-- Modal Header -->
+    <div class="flex items-center justify-between px-6 py-4 border-b border-border-subtle bg-surface-container-low">
+      <div class="flex items-center gap-3">
+        <img src="Logo 3.png" alt="Sisyphus" class="w-7 h-7 object-contain">
+        <div class="flex gap-2 p-1 bg-surface-container rounded-lg border border-border-subtle">
+          <button id="tabPrivacy" onclick="switchLegalTab('privacy')" class="px-4 py-1.5 rounded-md font-label-mono text-label-mono font-medium transition-all bg-primary text-on-primary shadow-sm">Privacy Policy</button>
+          <button id="tabTerms" onclick="switchLegalTab('terms')" class="px-4 py-1.5 rounded-md font-label-mono text-label-mono font-medium transition-all text-secondary hover:text-primary">Terms & Conditions</button>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <a id="downloadPdfBtn" href="Privacy Policy.pdf" target="_blank" download class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 border border-border-medium rounded font-label-mono text-[11px] text-technical hover:text-primary hover:border-primary transition-colors">
+          <span class="material-symbols-outlined text-[16px]">picture_as_pdf</span> PDF Download
+        </a>
+        <button onclick="closeLegalModal()" class="w-8 h-8 rounded-full flex items-center justify-center text-secondary hover:bg-surface-container hover:text-primary transition-colors">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Modal Body Content -->
+    <div class="flex-1 overflow-y-auto p-6 md:p-10 space-y-6 text-on-surface-variant font-body-md leading-relaxed select-text" id="legalModalBody">
+      <!-- Privacy Policy Section -->
+      <div id="contentPrivacy" class="space-y-6">
+        <div class="border-b border-border-subtle pb-4">
+          <span class="font-label-mono text-label-mono text-mint uppercase tracking-widest">Legal Document</span>
+          <h2 class="font-headline-lg text-headline-lg text-on-surface mt-1">Sisyphus Privacy Policy</h2>
+          <p class="font-label-mono text-[12px] text-technical mt-1">Last Updated: 2026 · Version 1.0 (DPDP Act 2023 Compliant)</p>
+        </div>
+
+        <section class="space-y-3">
+          <h3 class="font-headline-sm text-headline-sm text-on-surface">1. Introduction</h3>
+          <p>This Privacy Policy explains how Team NovaStack ("Sisyphus," "we," "us," or "our") collects, uses, discloses, and protects information in connection with the Sisyphus desktop application, an AI coding-agent skill evaluation tool developed for DevJams '26 ("Sisyphus" or the "Application"). This Policy is intended to be consistent with the principles of India's Digital Personal Data Protection Act, 2023 ("DPDP Act") and applicable data protection principles.</p>
+          <p>By installing or using Sisyphus, you agree to the collection and use of information as described in this Privacy Policy. If you do not agree, please do not use the Application.</p>
+        </section>
+
+        <section class="space-y-3">
+          <h3 class="font-headline-sm text-headline-sm text-on-surface">2. Scope</h3>
+          <p>This Policy applies to personal data and other information processed through the Sisyphus desktop application, including data submitted by users ("Data Principals" under the DPDP Act), and data generated as a result of monitoring and evaluating AI coding agents and skills. It does not apply to third-party websites, services, or products that Sisyphus may link to or integrate with.</p>
+        </section>
+
+        <section class="space-y-3">
+          <h3 class="font-headline-sm text-headline-sm text-on-surface">3. Information/Data Processed</h3>
+          <p>Depending on how you use Sisyphus, we may process the following categories of information:</p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li>Account or user identification information you provide to use the Application.</li>
+            <li>Project and source code data you submit for evaluation.</li>
+            <li>AI prompts you enter and AI-generated outputs produced by evaluated agents/skills.</li>
+            <li>Agent and skill performance, scoring, and evaluation data generated by Sisyphus.</li>
+            <li>Technical and diagnostic information related to the operation of the Application.</li>
+          </ul>
+        </section>
+
+        <section class="space-y-3">
+          <h3 class="font-headline-sm text-headline-sm text-on-surface">4. Project and Source Code Data</h3>
+          <p>Sisyphus processes source code, project files, and related artifacts that you submit for the purpose of evaluating AI coding agents and skills. This code is processed to generate evaluation results, quality metrics, and corrective feedback. You are responsible for ensuring you have the right to submit any code or project data to Sisyphus.</p>
+        </section>
+
+        <section class="space-y-3">
+          <h3 class="font-headline-sm text-headline-sm text-on-surface">5. AI Prompts and AI-Generated Outputs</h3>
+          <p>Sisyphus may process prompts submitted to AI coding agents (built on Claude, Codex, Gemini, open-source models, or custom agents) as well as the outputs generated by those agents in order to evaluate agent and skill performance.</p>
+        </section>
+
+        <section class="space-y-3">
+          <h3 class="font-headline-sm text-headline-sm text-on-surface">6. Agent and Skill Evaluation Data</h3>
+          <p>Sisyphus generates evaluation data as part of its core functionality, including multi-dimensional quality scores, corrective retry feedback, skill registry recordings, and status flags (trusted, degraded, or revoked).</p>
+        </section>
+
+        <section class="space-y-3">
+          <h3 class="font-headline-sm text-headline-sm text-on-surface">7. Purposes of Processing</h3>
+          <p>We process information to operate core evaluation functionality, monitor agent performance over time, score outputs against quality metrics, track repeated failures, revoke underperforming skills, and reduce unnecessary token waste.</p>
+        </section>
+
+        <section class="space-y-3">
+          <h3 class="font-headline-sm text-headline-sm text-on-surface">8. Data Security & Retention</h3>
+          <p>We use reasonable technical and organizational measures to protect information processed through Sisyphus against unauthorized access, disclosure, alteration, or destruction. We retain data only for as long as necessary to fulfill evaluation and governance purposes.</p>
+        </section>
+
+        <section class="space-y-3">
+          <h3 class="font-headline-sm text-headline-sm text-on-surface">9. Contact Information</h3>
+          <p>For any questions or grievance redressal regarding this Privacy Policy, please contact: <span class="font-label-mono text-mint">privacy@sisyphus.dev</span></p>
+        </section>
+      </div>
+
+      <!-- Terms & Conditions Section -->
+      <div id="contentTerms" class="space-y-6 hidden">
+        <div class="border-b border-border-subtle pb-4">
+          <span class="font-label-mono text-label-mono text-mint uppercase tracking-widest">Legal Document</span>
+          <h2 class="font-headline-lg text-headline-lg text-on-surface mt-1">Sisyphus Terms & Conditions</h2>
+          <p class="font-label-mono text-[12px] text-technical mt-1">Last Updated: 2026 · Version 1.0</p>
+        </div>
+
+        <section class="space-y-3">
+          <h3 class="font-headline-sm text-headline-sm text-on-surface">1. Acceptance of Terms</h3>
+          <p>These Terms & Conditions ("Terms") govern your access to and use of Sisyphus, an AI coding-agent skill evaluation desktop application developed by Team NovaStack ("we," "us," or "our"). By installing, accessing, or using Sisyphus, you agree to be bound by these Terms.</p>
+        </section>
+
+        <section class="space-y-3">
+          <h3 class="font-headline-sm text-headline-sm text-on-surface">2. Description of Sisyphus</h3>
+          <p>Sisyphus is a desktop application that evaluates AI-generated code and outputs produced by coding agents and skills. Sisyphus monitors agent performance, scores outputs using multi-dimensional quality metrics, maintains a registry of monitored skills, provides corrective retry feedback, and revokes or disables consistently failing skills.</p>
+        </section>
+
+        <section class="space-y-3">
+          <h3 class="font-headline-sm text-headline-sm text-on-surface">3. User Responsibilities</h3>
+          <p>You are responsible for:</p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li>The accuracy and legality of any code, prompts, or data you submit to Sisyphus.</li>
+            <li>Ensuring you have necessary rights or permissions to submit source code.</li>
+            <li>Maintaining the confidentiality of credentials associated with AI providers.</li>
+            <li>Reviewing, testing, and validating any AI-generated or evaluated code before deployment.</li>
+          </ul>
+        </section>
+
+        <section class="space-y-3">
+          <h3 class="font-headline-sm text-headline-sm text-on-surface">4. Prohibited Activities</h3>
+          <p>You agree not to:</p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li>Submit malicious code intended to damage, exploit, or gain unauthorized access to systems.</li>
+            <li>Use Sisyphus to evaluate or process code that infringes third-party intellectual property.</li>
+            <li>Attempt to bypass, disable, or interfere with the security of the Application or skill registry.</li>
+            <li>Reverse engineer, decompile, or misuse the Application beyond what is permitted by law.</li>
+          </ul>
+        </section>
+
+        <section class="space-y-3">
+          <h3 class="font-headline-sm text-headline-sm text-on-surface">5. AI-Generated Code & Automated Evaluation Disclaimer</h3>
+          <p>Evaluation scores, skill registry statuses, and automated assessments produced by Sisyphus do not constitute a guarantee that evaluated code is correct, secure, or bug-free. Outputs are provided for informational governance purposes only. You remain solely responsible for validating code prior to production deployment.</p>
+        </section>
+
+        <section class="space-y-3">
+          <h3 class="font-headline-sm text-headline-sm text-on-surface">6. Intellectual Property</h3>
+          <p>Sisyphus, including its underlying software, design, and branding, is the property of Team NovaStack. You retain ownership of any project, source code, or prompts you submit to Sisyphus.</p>
+        </section>
+
+        <section class="space-y-3">
+          <h3 class="font-headline-sm text-headline-sm text-on-surface">7. Contact Information</h3>
+          <p>For questions regarding these Terms, please contact: <span class="font-label-mono text-mint">terms@sisyphus.dev</span></p>
+        </section>
+      </div>
+    </div>
+
+    <!-- Modal Footer -->
+    <div class="px-6 py-4 bg-surface-container-low border-t border-border-subtle flex items-center justify-between">
+      <span class="font-label-mono text-[11px] text-technical">© 2026 Sisyphus AI · Team NovaStack</span>
+      <button onclick="closeLegalModal()" class="bg-primary text-on-primary px-5 py-2 rounded font-label-mono text-label-mono font-medium hover:opacity-90 transition-opacity">Close Document</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Live log stream simulation
+  const stream = document.getElementById('logStream');
+  if (stream && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const events = [
+      ['[OK]', 'text-mint', 'skill_write_test passed build · +2 score'],
+      ['[OK]', 'text-mint', 'skill_lint_fix merged · 0 conflicts'],
+      ['[WARN]', 'text-status-warning', 'skill_deploy retry count rising (8)'],
+      ['[OBS]', 'text-technical', 'agent-07 spawned skill_refactor'],
+      ['[REVOKE]', 'text-error', 'skill_legacy_auth below threshold (22)'],
+      ['[OK]', 'text-mint', 'token budget restored · 11% saved'],
+      ['[WARN]', 'text-status-warning', 'skill_db_migration build unstable'],
+      ['[OBS]', 'text-technical', 'agent-11 spawned skill_lint_fix'],
+      ['[OK]', 'text-mint', 'skill_refactor passed build · +1 score'],
+    ];
+    let i = 0;
+    const pad = (n) => String(n).padStart(2, '0');
+    setInterval(() => {
+      const d = new Date();
+      const ts = `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+      const [tag, cls, msg] = events[i % events.length]; i++;
+      const line = document.createElement('div');
+      line.className = 'log-line';
+      line.innerHTML = `<span class="text-technical">${ts}</span> <span class="${cls}">${tag}</span> ${msg}`;
+      stream.appendChild(line);
+      if (stream.children.length > 8) stream.removeChild(stream.firstChild);
+    }, 2200);
+  // Legal Modal Handler
+  function openLegalModal(type) {
+    const modal = document.getElementById('legalModal');
+    if (!modal) return;
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    switchLegalTab(type || 'privacy');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLegalModal() {
+    const modal = document.getElementById('legalModal');
+    if (!modal) return;
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    document.body.style.overflow = '';
+  }
+
+  function switchLegalTab(type) {
+    const tabPrivacy = document.getElementById('tabPrivacy');
+    const tabTerms = document.getElementById('tabTerms');
+    const contentPrivacy = document.getElementById('contentPrivacy');
+    const contentTerms = document.getElementById('contentTerms');
+    const downloadPdfBtn = document.getElementById('downloadPdfBtn');
+    const modalBody = document.getElementById('legalModalBody');
+
+    if (modalBody) modalBody.scrollTop = 0;
+
+    if (type === 'privacy') {
+      tabPrivacy.className = 'px-4 py-1.5 rounded-md font-label-mono text-label-mono font-medium transition-all bg-primary text-on-primary shadow-sm';
+      tabTerms.className = 'px-4 py-1.5 rounded-md font-label-mono text-label-mono font-medium transition-all text-secondary hover:text-primary';
+      contentPrivacy.classList.remove('hidden');
+      contentTerms.classList.add('hidden');
+      if (downloadPdfBtn) {
+        downloadPdfBtn.href = 'Privacy Policy.pdf';
+        downloadPdfBtn.download = 'Sisyphus_Privacy_Policy.pdf';
+      }
+    } else {
+      tabTerms.className = 'px-4 py-1.5 rounded-md font-label-mono text-label-mono font-medium transition-all bg-primary text-on-primary shadow-sm';
+      tabPrivacy.className = 'px-4 py-1.5 rounded-md font-label-mono text-label-mono font-medium transition-all text-secondary hover:text-primary';
+      contentTerms.classList.remove('hidden');
+      contentPrivacy.classList.add('hidden');
+      if (downloadPdfBtn) {
+        downloadPdfBtn.href = 'Terms and Conditions.pdf';
+        downloadPdfBtn.download = 'Sisyphus_Terms_and_Conditions.pdf';
+      }
+    }
+  }
+
+  // Feature Suite Filtering & Search Logic
+  function filterFeatures(category) {
+    const cards = document.querySelectorAll('.feature-card');
+    const buttons = {
+      'all': document.getElementById('btnFilterAll'),
+      'governance': document.getElementById('btnFilterGov'),
+      'diagnostics': document.getElementById('btnFilterDiag'),
+      'execution': document.getElementById('btnFilterExec'),
+      'platform': document.getElementById('btnFilterPlat')
+    };
+
+    Object.keys(buttons).forEach(key => {
+      if (buttons[key]) {
+        if (key === category) {
+          buttons[key].className = 'feature-filter-btn px-4 py-1.5 rounded-md font-label-mono text-[11px] font-medium transition-all bg-primary text-on-primary shadow-sm';
+        } else {
+          buttons[key].className = 'feature-filter-btn px-4 py-1.5 rounded-md font-label-mono text-[11px] font-medium transition-all text-secondary hover:text-primary';
+        }
+      }
+    });
+
+    const searchQuery = (document.getElementById('featureSearch')?.value || '').toLowerCase();
+
+    cards.forEach(card => {
+      const cardCategory = card.getAttribute('data-category');
+      const text = card.textContent.toLowerCase();
+      const matchesCategory = (category === 'all' || cardCategory === category);
+      const matchesSearch = (!searchQuery || text.includes(searchQuery));
+
+      if (matchesCategory && matchesSearch) {
+        card.classList.remove('hidden');
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+  }
+
+  function searchFeatures() {
+    const activeBtn = document.querySelector('.feature-filter-btn.bg-primary');
+    let currentCategory = 'all';
+    if (activeBtn) {
+      if (activeBtn.id === 'btnFilterGov') currentCategory = 'governance';
+      else if (activeBtn.id === 'btnFilterDiag') currentCategory = 'diagnostics';
+      else if (activeBtn.id === 'btnFilterExec') currentCategory = 'execution';
+      else if (activeBtn.id === 'btnFilterPlat') currentCategory = 'platform';
+    }
+    filterFeatures(currentCategory);
+  }
+
+  // Interactive Policy Simulator Logic
+  function runSimulation() {
+    const skill = document.getElementById('simSkillSelect')?.value;
+    const threshold = parseInt(document.getElementById('simThresholdRange')?.value || '65', 10);
+    const sandbox = document.getElementById('simSandboxToggle')?.checked;
+    const output = document.getElementById('simOutputLog');
+    const badge = document.getElementById('simStatusBadge');
+
+    if (!output || !badge) return;
+
+    badge.className = 'font-label-mono text-[11px] text-technical font-bold uppercase tracking-widest';
+    badge.textContent = 'Simulating...';
+
+    output.innerHTML = `
+      <div class="text-technical">[12:00:01] Intercepted skill request...</div>
+      <div class="text-mint font-bold">[12:00:02] Target Skill: skill_\${skill}</div>
+      <div class="text-technical">[12:00:03] Evaluation threshold set to \${threshold}/100</div>
+      <div class="text-technical">[12:00:04] Isolated Sandbox Check: \${sandbox ? 'ENABLED' : 'DISABLED'}</div>
+    `;
+
+    setTimeout(() => {
+      let score = 94;
+      let status = 'PASSED';
+      let statusCls = 'text-mint font-bold';
+      let badgeCls = 'font-label-mono text-[11px] text-mint font-bold uppercase tracking-widest';
+
+      if (skill === 'refactor') score = 78;
+      else if (skill === 'untrusted') score = 42;
+
+      if (score < threshold) {
+        status = 'REVOKED (Access Blocked)';
+        statusCls = 'text-error font-bold';
+        badgeCls = 'font-label-mono text-[11px] text-error font-bold uppercase tracking-widest';
+      } else if (score < threshold + 10) {
+        status = 'WARNED (Under Observation)';
+        statusCls = 'text-status-warning font-bold';
+        badgeCls = 'font-label-mono text-[11px] text-status-warning font-bold uppercase tracking-widest';
+      }
+
+      output.innerHTML += `
+        <div class="text-technical">[12:00:05] Running static analysis & test suite verification...</div>
+        <div class="text-technical">[12:00:06] Evaluated Quality Score: <span class="\${statusCls}">\${score}/100</span></div>
+        <div class="pt-2 border-t border-border-subtle flex justify-between items-center">
+          <span class="text-on-surface font-bold">HR Governance Verdict:</span>
+          <span class="\${statusCls}">\${status}</span>
+        </div>
+      `;
+
+      badge.className = badgeCls;
+      badge.textContent = status.split(' ')[0];
+    }, 600);
+  }
+
+  // Close modal on escape key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeLegalModal();
+  });
+</script>
+
+</body>
+</html>
